@@ -31,7 +31,7 @@ receive. `pip install pyserial` (Python 3.8+).
 python3 lora_tunnel_dual.py --tx-port /dev/ttyUSB0 --rx-port /dev/ttyUSB1 --listen 2222  --baud 115200 --max-bps 30000
 
 # machine B
-python3 lora_tunnel_dual.py --tx-port /dev/ttyUSB1 --rx-port /dev/ttyUSB0 --connect 127.0.0.1:22 --baud 115200 --max-bps 10000
+python3 lora_tunnel_dual.py --tx-port /dev/ttyUSB1 --rx-port /dev/ttyUSB0 --connect 127.0.0.1:22 --baud 115200 --max-bps 30000
 
 ```
 
