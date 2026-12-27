@@ -20,6 +20,26 @@ Both options can be combined on the same node (tunnels in both directions), repe
 The listening side only names a *service number*; the other side decides which host:port that number means
 (so nobody on the radio channel can make your machine connect to arbitrary addresses).
 
+# lora_tunnel_dual - full duplex TCP <-> LoRa tunnel, separate TX and RX serial ports
+
+eByte Lora modules are not designed to work in full duplex, to have full duplex the best solution is use two modules by machine.
+Same idea as `lora_tunnel.py`, but every machine has **two** serial ports: one used only to send, one used only to
+receive. `pip install pyserial` (Python 3.8+).
+
+```
+# machine A: expose remote ssh on local port 2222
+python3 lora_tunnel_dual.py --tx-port /dev/ttyUSB0 --rx-port /dev/ttyUSB1 --listen 2222  --baud 115200 --max-bps 30000
+
+# machine B
+python3 lora_tunnel_dual.py --tx-port /dev/ttyUSB1 --rx-port /dev/ttyUSB0 --connect 127.0.0.1:22 --baud 115200 --max-bps 10000
+
+```
+
+Radio wiring: A's TX module must reach B's RX module (channel X), B's TX module must reach A's RX module (channel Y).
+Use two different channels/frequencies so the two directions never share the air.
+Nothing is ever written to an RX port and nothing is ever read from a TX port.
+
+
 ## Where to get modules
 
 eByte LoRa USB Module price is around $10 in several online shopping platforms. You also will need a USB-OTG adaptor to connnect to Android smartphones and tablets. 
